@@ -1,0 +1,28 @@
+# Pipeline outputs - regenerate by running the notebooks
+poses/
+poses_dhca/
+figures_dhca/
+*.pdbqt
+*.pdb
+*.xlsx
+*.png
+!docs/*.png
+
+# P2Rank is downloaded at run time
+p2rank*/
+*.tar.gz
+
+# Trained models are deliberately not committed
+*.pkl
+*.joblib
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+title: 'Code for: A Computational Framework for GPCR Ligand Discovery'
+message: >-
+  If you use this software, please cite both the software (this record) and the
+  accompanying paper.
+type: software
+authors:
+  - given-names: Itzel
+    family-names: Cabrera
+    affiliation: Department of Biological Sciences, Florida Atlantic University
+  - given-names: David
+    family-names: Strickland
+    affiliation: Department of Biological Sciences, Florida Atlantic University
+  - given-names: Michelle
+    family-names: Vela
+    affiliation: Department of Biological Sciences, Florida Atlantic University
+  - given-names: Kailiang
+    family-names: Jia
+    affiliation: Department of Biological Sciences, Florida Atlantic University
+    email: kjia@fau.edu
+repository-code: 'https://github.com/ORG/gpcr-ligand-discovery-framework'
+abstract: >-
+  Two complementary computational pipelines for prioritising analogs of known
+  GPCR ligands. One combines P2Rank binding-site detection with multi-pocket
+  AutoDock Vina docking; the other combines homology-guided orthosteric docking
+  with Random Forest and multilayer perceptron QSAR models trained on ChEMBL
+  bioactivity data. Demonstrated on an orphan Class A GPCR of Caenorhabditis
+  elegans.
+keywords:
+  - GPCR
+  - ligand discovery
+  - virtual screening
+  - molecular docking
+  - QSAR
+  - Caenorhabditis elegans
+license: MIT
+version: 1.0.0
+doi: 10.5281/zenodo.22087185
+date-released: 'YYYY-MM-DD'   # <-- set to the Zenodo publication date
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.22087185
+    description: Archived snapshot of this repository
