@@ -44,9 +44,6 @@ anywhere; outside Colab, skip the two `drive.mount` lines.
 a step that is easy to loop on, because the cell labels in the comments are
 offset from the cell positions.
 
-Both notebooks were written for Google Colab and expect Google Drive to be
-mounted.
-
 ```
 !pip install rdkit biopython chembl_webresource_client py3Dmol meeko vina gemmi umap-learn
 ```
@@ -87,8 +84,9 @@ are regenerated from the training script using the fixed seed.
   and `-PLA` suffixes; the DHCA branch uses `-PA` and `-HCA`. A compound such as
   `4-CF3-PLA` and `4-CF3-HCA` shares a ring substituent but differs in the acid
   side chain, and they are **not** the same molecule.
-- Thirteen compounds appear in both libraries with identical canonical SMILES.
-  Most are reference comparators included in both as anchors.
+- Ten compounds appear in both libraries with identical canonical SMILES. Nine
+  are reference comparators included in both as anchors; only indole-3-lactic
+  acid ranks highly in both branches. See `consensus/`.
 - Docking scores are Vina scoring-function values and are not binding
   affinities. They are used for ranking only.
 
