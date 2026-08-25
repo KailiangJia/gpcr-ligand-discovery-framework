@@ -16,7 +16,7 @@ other's results, and the comparison is performed afterwards.
 
 | Directory | Notebook | Parent scaffold | Approach |
 |---|---|---|---|
-| `hpla_qsar_docking/` | `hpla_docking_qsar_pipeline_v2.2.ipynb` | 4-hydroxyphenyllactic acid | Homology-guided orthosteric docking + RF/MLP QSAR |
+| `hpla_qsar_docking/` | `hpla_docking_qsar_pipeline_v2.3.ipynb` | 4-hydroxyphenyllactic acid | Homology-guided orthosteric docking + RF/MLP QSAR |
 | `dhca_multipocket/` | `dhca_multipocket_pipeline_v1.0.1.ipynb` | 3,4-dihydroxyhydrocinnamic acid | P2Rank pocket detection + three-pocket docking |
 | `consensus/` | `cross_pipeline_consensus.ipynb` | — | Strict and family-level comparison of the two rankings |
 

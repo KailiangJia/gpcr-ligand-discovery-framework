@@ -8,7 +8,7 @@ to loop on.
 
 | Notebook | Needs | Runtime |
 |---|---|---|
-| `hpla_docking_qsar_pipeline_v2.2.ipynb` | vina, rdkit, ChEMBL access | ~1 hour |
+| `hpla_docking_qsar_pipeline_v2.3.ipynb` | vina, rdkit, ChEMBL access | ~1 hour |
 | `dhca_multipocket_pipeline_v1.0.1.ipynb` | vina, rdkit, P2Rank | ~1 hour |
 | `cross_pipeline_consensus.ipynb` | rdkit only, reads the two Excel exports | seconds |
 
