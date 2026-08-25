@@ -5,7 +5,7 @@ this comparison is performed afterwards from the two Excel exports.
 
 Two matching rules are used.
 
-**Strict** — identical canonical SMILES. Thirteen compounds match across the two
+**Strict** — identical canonical SMILES. Ten compounds match across the two
 libraries. Most are reference comparators (caffeic acid, ferulic acid,
 p-coumaric acid, nicotinic acid, 3,5-DHBA, hippuric acid, indole-3-lactic acid,
 phenyllactic acid, HPLA, lactic, propionic and butyric acids) that were included
