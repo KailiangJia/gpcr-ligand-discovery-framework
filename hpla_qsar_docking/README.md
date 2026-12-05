@@ -5,7 +5,7 @@ against the *Caenorhabditis elegans* orphan GPCR DCAR-1, combining molecular
 docking into a homology-guided orthosteric site with a two-model QSAR consensus
 trained on ChEMBL bioactivity data.
 
-- **Notebook:** `DCAR1_Pipeline_v2_9.ipynb`
+- **Notebook:** `DCAR1_Pipeline_v2_9_deposit.ipynb`
 - **Receptor:** DCAR-1, UniProt `G5EDI0`, AlphaFold predicted structure
 - **Parent scaffold:** 4-hydroxyphenyllactic acid, `OC(Cc1ccc(O)cc1)C(=O)O`
 - **Library:** 67 analogues after deduplication by canonical SMILES

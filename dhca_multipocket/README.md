@@ -5,7 +5,7 @@ against the *Caenorhabditis elegans* orphan GPCR DCAR-1, by molecular docking
 into three predicted binding pockets with a consensus ranking across two
 independent sites.
 
-- **Notebook:** `dhca_multipocket_pipeline_v1.0.6.ipynb`
+- **Notebook:** `dhca_multipocket_pipeline_v1.0.6_deposit.ipynb`
 - **Receptor:** DCAR-1, UniProt `G5EDI0`, AlphaFold predicted structure
 - **Parent scaffold:** 3,4-dihydroxyhydrocinnamic acid, `OC(=O)CCc1ccc(O)c(O)c1`
 - **Library:** 71 analogues. Suffix `-PA` denotes propionic acid derivatives and
