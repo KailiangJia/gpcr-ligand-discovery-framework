@@ -2,41 +2,51 @@
 
 ## QSAR training set
 
-Retrieved live from ChEMBL at run time by cell 12 of the HPLA notebook, across
-16 Class A GPCR targets: HCA1/GPR81, HCA2/GPR109A, HCA3/GPR109B, FFA1, FFA2,
-FFA3, FFA4, GPR84, GPR91, GPR99, LPA1, S1P1, EP2, EP4, prostacyclin receptor,
-thromboxane receptor.
+Retrieved live from ChEMBL at run time by the HPLA notebook, across 16 Class A
+GPCR targets: HCA1/GPR81, HCA2/GPR109A, HCA3/GPR109B, FFA1, FFA2, FFA3, FFA4,
+GPR84, GPR91, GPR99, LPA1, S1P1, EP2, EP4, prostacyclin receptor, thromboxane
+receptor.
 
 Activities reported as IC50, Ki, EC50 or Kd in nM are used. Seven curated
 reference activities are appended to anchor the training space. Canonical-SMILES
-deduplication yields approximately 14,000 unique compounds.
+deduplication yields **12,441 unique compounds**, of which 11,846 (95.22%) carry
+an active label.
 
-**Because the data is pulled live, results depend on the ChEMBL release.**
+**Because the data is pulled live, results depend on the ChEMBL release.** The
+pull is now stamped automatically; `chembl_training_pull_meta.json` in the
+deposit records the release, the timestamp, the per-target counts and whether
+every target returned the expected number of rows.
 
-    ChEMBL release used for the published results: ChEMBL 37 (released 2026-05-01)
+For the deposited run:
 
-The v2.3 run that produced the published tables was executed on 3 May 2026, two
-days after the ChEMBL 37 release, so that is the version the QSAR models were
-trained against.
+| | |
+|---|---|
+| ChEMBL release | ChEMBL_37, verified against the API status endpoint |
+| Pulled | 2 December 2026, 02:17 UTC |
+| Raw activities retrieved | 18,434, matching the expected total exactly |
+| Targets returning zero rows | none |
+| Failed targets | none |
+| Integrity checks passed | 6 of 6 |
 
-The notebook does not record the release automatically. To stamp it on future
-runs, add this immediately before the data pull in Stage 4a:
+The cache records the per-target row counts it was built from and refuses to
+load if the file is short of them, so a pull truncated by a transient API
+failure cannot be silently reused.
 
-```python
-import requests
-_st = requests.get('https://www.ebi.ac.uk/chembl/api/data/status',
-                   headers={'Accept': 'application/json'}, timeout=20).json()
-print(f"ChEMBL release: {_st['chembl_db_version']} ({_st['chembl_release_date']})")
-```
+## What is deposited with the Zenodo record
 
-## What to deposit with the Zenodo record
+Record, concept DOI: <https://doi.org/10.5281/zenodo.22087184>
 
-Record: <https://doi.org/10.5281/zenodo.22087185>
+The deposit matching this state of the repository is version v2.9,
+<https://doi.org/10.5281/zenodo.24850870>.
 
-- `qsar_training_set.csv` — ChEMBL ID, canonical SMILES, binary activity label.
-  This is a derived table, not a redistribution of ChEMBL.
-- The two pipeline Excel exports.
-- Docked poses.
+- `chembl_training_pull.csv`, the derived training table: ChEMBL ID, canonical
+  SMILES, binary activity label. This is a derived table, not a redistribution
+  of ChEMBL.
+- `chembl_training_pull_meta.json`, the provenance of that pull.
+- The two pipeline Excel exports and the cross-pipeline consensus workbook.
+- Docked poses for both branches, with their reproducibility stamps.
+- The prepared receptor and `receptor_provenance.json`.
+- Publication figures and the run report.
 
 ChEMBL is distributed under CC BY-SA. Depositing a derived label table with
 attribution is appropriate; redistributing a bulk copy would propagate
@@ -44,14 +54,20 @@ share-alike terms to this repository.
 
 ## Version caveat
 
-`requirements.txt` records the environment captured on 24 August 2026
-(Python 3.13.15, numpy 2.1.3, scikit-learn 1.6.1). The published run was
-executed on 3 May 2026 on an earlier Colab image, so package versions will have
-differed. Random seeds are fixed at 42 throughout, but re-running with these
-pins is not guaranteed to reproduce the published values to the last decimal.
+`requirements.txt` records the environment of the deposited run, taken from the
+run report: Python 3.13.18, RDKit 2026.09.3, numpy 2.4.6, scikit-learn 1.6.1,
+pandas 2.2.3, Vina 1.2.7. Packages the run report does not record are marked as
+unverified in that file.
+
+Random seeds are fixed at 42 throughout and `vina_cpu` is pinned to 1, so
+docking is deterministic and two consecutive passes agree to 0.0000 kcal/mol.
+The machine-learning stages are seeded but not pinned against library changes,
+so re-running under different scikit-learn versions is not guaranteed to
+reproduce the published values to the last decimal.
 
 ## Not deposited
 
-Trained RF and MLP model files. They break across scikit-learn versions and
-unpickling executes arbitrary code. Regenerate them from the notebook using the
-fixed seed of 42.
+Trained RF and MLP model files, and the RDKit descriptor cache. Pickled objects
+break across library versions and unpickling executes arbitrary code.
+Regenerate the models from the notebook using the fixed seed of 42, and the
+descriptor cache by running the descriptor stage with `USE_DESC_CACHE = False`.

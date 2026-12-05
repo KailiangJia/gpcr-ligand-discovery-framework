@@ -1,29 +1,45 @@
 # Environment used to run the pipelines.
-# Captured from Google Colab, 24 August 2026.
+# Captured from the deposited run report, 5 December 2026.
 #
-# python 3.13.15
+# python 3.13.18
 
-rdkit==2026.03.5
+# ---------------------------------------------------------------------------
+# Recorded by the run report of the deposited run, and therefore verified.
+# ---------------------------------------------------------------------------
+rdkit==2026.09.3
+scikit-learn==1.6.1
+numpy==2.4.6
+pandas==2.2.3
+vina==1.2.7
+
+# ---------------------------------------------------------------------------
+# NOT recorded by the run report. The versions below are those captured on
+# 24 August 2026 and are retained only as a starting point. They have not been
+# verified against the run that produced the current results. To replace this
+# block with the real values, run tools/freeze_versions.py in Colab after the
+# imports cell and paste its output here.
+# ---------------------------------------------------------------------------
 biopython==1.88
 chembl_webresource_client==0.10.9
 py3Dmol==2.5.5
 meeko==0.7.1
-vina==1.2.7
 gemmi==0.7.5
 umap-learn==0.5.12
-scikit-learn==1.6.1
-numpy==2.1.3
-pandas==2.2.3
 matplotlib==3.10.0
 openpyxl==3.1.5
 seaborn
 
 # Notes
 #
+# The 24 August 2026 capture pinned rdkit 2026.03.5, numpy 2.1.3 and python
+# 3.13.15. The deposited run used rdkit 2026.09.3, numpy 2.4.6 and python
+# 3.13.18, so that earlier capture does not describe the published results and
+# has been replaced above.
+#
 # vina builds from source and needs SWIG and Boost headers present first:
-#     !apt-get install -y swig libboost-all-dev
-#     !pip install vina
+# !apt-get install -y swig libboost-all-dev
+# !pip install vina
 #
 # P2Rank 2.4 is not a pip package. It is downloaded by the DHCA install cell
 # from the upstream GitHub release. Note the underscore in the filename:
-#     p2rank_2.4.tar.gz     (not p2rank-2.4.tar.gz, which 404s)
+# p2rank_2.4.tar.gz (not p2rank-2.4.tar.gz, which 404s)
